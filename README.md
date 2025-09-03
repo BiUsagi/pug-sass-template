@@ -63,17 +63,20 @@ pug-sass-template/
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/BiUsagi/pug-sass-template.git
    cd pug-sass-template
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Start development server**
+
    ```bash
    npm run dev
    ```
@@ -85,19 +88,19 @@ pug-sass-template/
 
 ## 📜 Available Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development mode with live reload |
-| `npm run build` | Build for production |
-| `npm run build:pug` | Compile Pug templates only |
-| `npm run build:sass` | Compile Sass stylesheets only |
-| `npm run build:assets` | Copy assets to dist folder |
-| `npm run watch` | Watch files for changes |
-| `npm run watch:pug` | Watch Pug files only |
-| `npm run watch:sass` | Watch Sass files only |
-| `npm run watch:assets` | Watch asset files only |
-| `npm run serve` | Start local server |
-| `npm run clean` | Clean dist folder |
+| Command                | Description                             |
+| ---------------------- | --------------------------------------- |
+| `npm run dev`          | Start development mode with live reload |
+| `npm run build`        | Build for production                    |
+| `npm run build:pug`    | Compile Pug templates only              |
+| `npm run build:sass`   | Compile Sass stylesheets only           |
+| `npm run build:assets` | Copy assets to dist folder              |
+| `npm run watch`        | Watch files for changes                 |
+| `npm run watch:pug`    | Watch Pug files only                    |
+| `npm run watch:sass`   | Watch Sass files only                   |
+| `npm run watch:assets` | Watch asset files only                  |
+| `npm run serve`        | Start local server                      |
+| `npm run clean`        | Clean dist folder                       |
 
 ## 🎨 Customization
 
@@ -126,6 +129,7 @@ $spacing-lg: 2rem
 
 1. Create a new `.pug` file in `src/pug/pages/`
 2. Extend the base layout:
+
    ```pug
    extends ../layouts/base
 
@@ -134,6 +138,7 @@ $spacing-lg: 2rem
        h1 Your New Page
        p Content goes here
    ```
+
 3. Run `npm run build` to compile
 
 ### Adding Components
@@ -166,7 +171,7 @@ All components are designed to work seamlessly across devices.
 ## 🌐 Browser Support
 
 - Chrome (latest)
-- Firefox (latest)  
+- Firefox (latest)
 - Safari (latest)
 - Edge (latest)
 - iOS Safari (latest)
@@ -175,6 +180,7 @@ All components are designed to work seamlessly across devices.
 ## 📦 Dependencies
 
 ### Development Dependencies
+
 - **pug** & **pug-cli** - Template engine
 - **sass** - CSS preprocessor
 - **browser-sync** - Live reload server
