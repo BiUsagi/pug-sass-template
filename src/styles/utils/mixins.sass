@@ -1,0 +1,176 @@
+// Mixins - Reusable Sass utilities
+// =================================
+
+// Media Queries
+// -------------
+=media-sm
+  @media (min-width: $breakpoint-sm)
+    @content
+
+=media-md  
+  @media (min-width: $breakpoint-md)
+    @content
+
+=media-lg
+  @media (min-width: $breakpoint-lg)
+    @content
+
+=media-xl
+  @media (min-width: $breakpoint-xl)
+    @content
+
+=media-2xl
+  @media (min-width: $breakpoint-2xl)
+    @content
+
+// Max-width media queries
+=media-max-sm
+  @media (max-width: #{$breakpoint-sm - 1px})
+    @content
+
+=media-max-md
+  @media (max-width: #{$breakpoint-md - 1px})
+    @content
+
+=media-max-lg
+  @media (max-width: #{$breakpoint-lg - 1px})
+    @content
+
+// Flexbox Utilities
+// -----------------
+=flex-center
+  display: flex
+  justify-content: center
+  align-items: center
+
+=flex-between
+  display: flex
+  justify-content: space-between
+  align-items: center
+
+=flex-column
+  display: flex
+  flex-direction: column
+
+=flex-column-center
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+
+// Grid Utilities  
+// --------------
+=grid($columns: auto-fit, $min-width: 250px, $gap: $grid-gutter)
+  display: grid
+  grid-template-columns: repeat($columns, minmax($min-width, 1fr))
+  gap: $gap
+
+=grid-center
+  display: grid
+  place-items: center
+
+// Button Mixins
+// -------------
+=button-base
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  padding: $spacing-small $spacing-large
+  font-family: $font-family-primary
+  font-weight: $font-weight-medium
+  text-decoration: none
+  border: 2px solid transparent
+  border-radius: $border-radius-base
+  cursor: pointer
+  transition: all $transition-base
+  text-align: center
+  
+  &:focus-visible
+    outline: 2px solid $color-primary
+    outline-offset: 2px
+
+=button-size($padding-y, $padding-x, $font-size)
+  padding: $padding-y $padding-x
+  font-size: $font-size
+
+// Card Mixin
+// ----------
+=card
+  background: $color-white
+  border-radius: $border-radius-large
+  box-shadow: $shadow-base
+  padding: $spacing-large
+  transition: box-shadow $transition-base
+
+  &:hover
+    box-shadow: $shadow-md
+
+// Aspect Ratio
+// ------------
+=aspect-ratio($ratio: 16/9)
+  aspect-ratio: $ratio
+  
+  @supports not (aspect-ratio: 1)
+    position: relative
+    overflow: hidden
+    
+    &::before
+      content: ''
+      display: block
+      padding-top: percentage(1 / $ratio)
+    
+    > *
+      position: absolute
+      top: 0
+      left: 0
+      width: 100%
+      height: 100%
+      object-fit: cover
+
+// Truncate Text
+// -------------
+=truncate
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
+
+=line-clamp($lines: 2)
+  display: -webkit-box
+  -webkit-line-clamp: $lines
+  -webkit-box-orient: vertical
+  overflow: hidden
+
+// Visually Hidden (for accessibility)
+// -----------------------------------
+=visually-hidden
+  position: absolute !important
+  width: 1px !important
+  height: 1px !important
+  padding: 0 !important
+  margin: -1px !important
+  overflow: hidden !important
+  clip: rect(0, 0, 0, 0) !important
+  white-space: nowrap !important
+  border: 0 !important
+
+// Focus Ring
+// ----------
+=focus-ring($color: $color-primary)
+  &:focus-visible
+    outline: 2px solid $color
+    outline-offset: 2px
+
+// Hover Effects
+// -------------
+=hover-lift
+  transition: transform $transition-base, box-shadow $transition-base
+  
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: $shadow-lg
+
+=hover-scale($scale: 1.05)
+  transition: transform $transition-base
+  
+  &:hover
+    transform: scale($scale)

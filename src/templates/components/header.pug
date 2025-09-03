@@ -1,0 +1,29 @@
+//- Header Component
+header.header(role="banner")
+  .container
+    .header__content
+      //- Logo
+      .header__logo
+        a(href="/" aria-label="Trang chủ")
+          img(src="/assets/icons/logo.svg" alt="Logo" width="120" height="40")
+
+      //- Navigation
+      nav.header__nav(role="navigation" aria-label="Main navigation")
+        button.nav-toggle(type="button" aria-expanded="false" aria-controls="nav-menu")
+          span.nav-toggle__line
+          span.nav-toggle__line
+          span.nav-toggle__line
+
+        ul.nav-menu#nav-menu
+          li.nav-item
+            a.nav-link(href="/" aria-current=currentPage === 'home' ? 'page' : false) Trang chủ
+          li.nav-item
+            a.nav-link(href="/about.html" aria-current=currentPage === 'about' ? 'page' : false) Giới thiệu
+          li.nav-item
+            a.nav-link(href="/services.html" aria-current=currentPage === 'services' ? 'page' : false) Dịch vụ
+          li.nav-item
+            a.nav-link(href="/contact.html" aria-current=currentPage === 'contact' ? 'page' : false) Liên hệ
+
+      //- CTA Button
+      .header__cta
+        a.btn.btn--primary(href="/contact.html") Liên hệ ngay

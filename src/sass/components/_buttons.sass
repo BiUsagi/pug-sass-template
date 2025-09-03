@@ -1,0 +1,19 @@
+// Buttons
+.btn
+  display: inline-block
+  padding: $spacing-sm $spacing-md
+  background: $primary-color
+  color: white
+  border: none
+  border-radius: $border-radius
+  cursor: pointer
+  transition: background $transition
+  
+  &:hover
+    background: darken($primary-color, 10%)
+
+.btn--secondary
+  background: $secondary-color
+  
+  &:hover
+    background: darken($secondary-color, 10%)

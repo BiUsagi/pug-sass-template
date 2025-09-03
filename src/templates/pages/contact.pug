@@ -1,0 +1,94 @@
+extends ../layouts/base
+
+//- Page Variables
+- var pageTitle = "Liên hệ - Pug + Sass Template 2025"
+- var pageDescription = "Liên hệ với chúng tôi để được hỗ trợ về template Pug + Sass"
+- var currentPage = "contact"
+- var bodyClass = "page-contact"
+
+block content
+  //- Page Header
+  section.page-header
+    .container
+      h1.page-header__title Liên hệ
+      p.page-header__subtitle Chúng tôi luôn sẵn sàng hỗ trợ bạn
+
+  //- Contact Content
+  section.section
+    .container
+      .contact-grid
+        //- Contact Form
+        .contact-form
+          h2 Gửi tin nhắn
+          form.form(action="#" method="POST")
+            .form-group
+              label.form-label(for="name") Họ và tên *
+              input.form-input(type="text" id="name" name="name" required)
+
+            .form-group
+              label.form-label(for="email") Email *
+              input.form-input(type="email" id="email" name="email" required)
+
+            .form-group
+              label.form-label(for="phone") Số điện thoại
+              input.form-input(type="tel" id="phone" name="phone")
+
+            .form-group
+              label.form-label(for="subject") Chủ đề *
+              select.form-select(id="subject" name="subject" required)
+                option(value="") Chọn chủ đề
+                option(value="template") Hỗ trợ template
+                option(value="custom") Dự án tùy chỉnh
+                option(value="training") Đào tạo
+                option(value="other") Khác
+
+            .form-group
+              label.form-label(for="message") Tin nhắn *
+              textarea.form-textarea(id="message" name="message" rows="5" required)
+
+            .form-group
+              button.btn.btn--primary.btn--large(type="submit") Gửi tin nhắn
+
+        //- Contact Info
+        .contact-info
+          h2 Thông tin liên hệ
+
+          .contact-info__item
+            include ../components/icons/phone
+            div
+              h3 Điện thoại
+              p +84 123 456 789
+              p +84 987 654 321
+
+          .contact-info__item
+            include ../components/icons/email
+            div
+              h3 Email
+              p info@company.com
+              p support@company.com
+
+          .contact-info__item
+            include ../components/icons/location
+            div
+              h3 Địa chỉ
+              p 123 ABC Street
+              p Quận 1, TP.HCM, Việt Nam
+
+          //- Social Links
+          .contact-info__social
+            h3 Kết nối với chúng tôi
+            .social-links
+              a.social-link(href="#" aria-label="Facebook")
+                include ../components/icons/facebook
+              a.social-link(href="#" aria-label="Twitter")
+                include ../components/icons/twitter
+              a.social-link(href="#" aria-label="LinkedIn")
+                include ../components/icons/linkedin
+
+block scripts
+  script.
+    // Simple form validation
+    document.querySelector('.form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất có thể.');
+    });

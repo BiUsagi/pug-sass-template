@@ -1,0 +1,81 @@
+// Typography Styles
+// =================
+
+// Headings
+h1, h2, h3, h4, h5, h6
+  font-family: $font-family-heading
+  line-height: $line-height-heading
+  color: $color-heading
+  margin-bottom: $spacing-small
+
+h1
+  font-size: $font-size-h1
+  font-weight: $font-weight-bold
+
+h2  
+  font-size: $font-size-h2
+  font-weight: $font-weight-semi-bold
+
+h3
+  font-size: $font-size-h3
+  font-weight: $font-weight-semi-bold
+
+h4
+  font-size: $font-size-h4
+  font-weight: $font-weight-medium
+
+h5
+  font-size: $font-size-h5
+  font-weight: $font-weight-medium
+
+h6
+  font-size: $font-size-h6
+  font-weight: $font-weight-medium
+
+// Paragraphs
+p
+  margin-bottom: $spacing-small
+  
+  &:last-child
+    margin-bottom: 0
+
+// Links
+a
+  color: $color-link
+  transition: color $transition-fast
+  
+  &:hover,
+  &:focus
+    color: $color-link-hover
+    text-decoration: underline
+
+// Strong and emphasis
+strong
+  font-weight: $font-weight-bold
+
+em
+  font-style: italic
+
+// Code
+code
+  font-family: $font-family-mono
+  background-color: $color-gray-100
+  padding: 0.2rem 0.4rem
+  border-radius: $border-radius-small
+  font-size: 0.9em
+
+// Blockquotes
+blockquote
+  border-left: 4px solid $color-primary
+  padding-left: $spacing-medium
+  margin: $spacing-medium 0
+  font-style: italic
+  color: $color-text-muted
+
+// Lists
+ul, ol
+  margin-bottom: $spacing-small
+  padding-left: $spacing-medium
+
+li
+  margin-bottom: $spacing-xs

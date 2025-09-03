@@ -1,0 +1,114 @@
+// Hero Component
+// ==============
+
+.hero
+  position: relative
+  padding: $spacing-3xl 0
+  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%)
+  color: $color-white
+  overflow: hidden
+  
+  +media-md
+    padding: calc($spacing-3xl * 1.5) 0
+  
+  // Background image overlay
+  &::before
+    content: ''
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background: rgba($color-black, 0.3)
+    z-index: 1
+  
+  // Background pattern
+  &::after
+    content: ''
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background-image: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 2px, transparent 2px), radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 2px, transparent 2px)
+    background-size: 50px 50px
+    z-index: 1
+
+// Hero Content
+// ------------
+.hero__content
+  position: relative
+  z-index: 2
+  text-align: center
+  max-width: 800px
+  margin: 0 auto
+
+.hero__title
+  font-size: $font-size-3xl
+  font-weight: $font-weight-bold
+  margin-bottom: $spacing-medium
+  line-height: $line-height-tight
+  
+  +media-md
+    font-size: $font-size-5xl
+
+.hero__subtitle
+  font-size: $font-size-lg
+  margin-bottom: $spacing-xl
+  opacity: 0.9
+  line-height: $line-height-relaxed
+  
+  +media-md
+    font-size: $font-size-xl
+
+// Hero Actions
+// ------------
+.hero__actions
+  +flex-center
+  gap: $spacing-medium
+  flex-wrap: wrap
+  
+  .btn
+    min-width: 160px
+
+// Hero Variants
+// -------------
+.hero--small
+  padding: $spacing-2xl 0
+  
+  +media-md
+    padding: $spacing-3xl 0
+
+.hero--image
+  background-size: cover
+  background-position: center
+  background-attachment: fixed
+  
+  +media-max-md
+    background-attachment: scroll
+
+.hero--dark
+  background: $color-gray-900
+  color: $color-white
+
+.hero--light
+  background: $color-white
+  color: $color-text
+  
+  .hero__title
+    color: $color-heading
+
+// Page Header (simplified hero)
+// -----------------------------
+.page-header
+  padding: $spacing-2xl 0
+  background: $color-gray-200
+  text-align: center
+
+.page-header__title
+  color: $color-heading
+  margin-bottom: $spacing-small
+
+.page-header__subtitle
+  color: $color-text-muted
+  font-size: $font-size-lg

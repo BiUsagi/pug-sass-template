@@ -1,0 +1,27 @@
+// Header
+.header
+  background: $bg-color
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1)
+  position: sticky
+  top: 0
+
+.header__content
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: $spacing-md 0
+  max-width: 1200px
+  margin: 0 auto
+
+.nav
+  ul
+    display: flex
+    list-style: none
+    gap: $spacing-lg
+
+  a
+    color: $text-color
+    transition: color $transition
+    
+    &:hover
+      color: $primary-color

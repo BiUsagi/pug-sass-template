@@ -1,0 +1,131 @@
+// Helper Classes - Utility classes
+// =================================
+
+// Container
+// ---------
+.container
+  width: 100%
+  max-width: $container-max-width
+  margin: 0 auto
+  padding: 0 $container-padding
+
+// Grid System
+// -----------
+.grid
+  +grid
+
+.grid--2
+  +grid(2)
+
+.grid--3
+  +grid(3)
+
+.grid--4
+  +grid(4)
+
+// Section Spacing
+// ---------------
+.section
+  padding: $spacing-3xl 0
+
+  &--small
+    padding: $spacing-2xl 0
+
+  &--large  
+    padding: $spacing-3xl 0 $spacing-3xl 0
+
+  &--gray
+    background-color: $color-gray-200
+
+// Text Alignment
+// --------------
+.text-left
+  text-align: left
+
+.text-center
+  text-align: center
+
+.text-right
+  text-align: right
+
+// Display Utilities
+// -----------------
+.d-none
+  display: none
+
+.d-block
+  display: block
+
+.d-inline
+  display: inline
+
+.d-inline-block
+  display: inline-block
+
+.d-flex
+  display: flex
+
+.d-grid
+  display: grid
+
+// Responsive Display
++media-md
+  .d-md-none
+    display: none
+  
+  .d-md-block
+    display: block
+  
+  .d-md-flex
+    display: flex
+
+// Spacing Utilities
+// -----------------
+.m-0
+  margin: 0
+
+.mt-0
+  margin-top: 0
+
+.mb-0
+  margin-bottom: 0
+
+.ml-0
+  margin-left: 0
+
+.mr-0
+  margin-right: 0
+
+.p-0
+  padding: 0
+
+.pt-0
+  padding-top: 0
+
+.pb-0  
+  padding-bottom: 0
+
+.pl-0
+  padding-left: 0
+
+.pr-0
+  padding-right: 0
+
+// Generate spacing classes
+@for $i from 1 through 6
+  .mt-#{$i}
+    margin-top: #{$i * 0.8}rem
+  
+  .mb-#{$i}
+    margin-bottom: #{$i * 0.8}rem
+  
+  .pt-#{$i}
+    padding-top: #{$i * 0.8}rem
+  
+  .pb-#{$i}
+    padding-bottom: #{$i * 0.8}rem
+
+// Accessibility
+// -------------
+.sr-only
+  +visually-hidden

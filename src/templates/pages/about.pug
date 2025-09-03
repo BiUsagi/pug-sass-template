@@ -1,0 +1,58 @@
+extends ../layouts/base
+
+//- Page Variables
+- var pageTitle = "Giới thiệu - Pug + Sass Template 2025"
+- var pageDescription = "Thông tin về template Pug + Sass hiện đại với cấu trúc chuẩn 2025"
+- var currentPage = "about"
+- var bodyClass = "page-about"
+
+block content
+  //- Page Header
+  section.page-header
+    .container
+      h1.page-header__title Giới thiệu
+      p.page-header__subtitle Tìm hiểu về template hiện đại này
+
+  //- About Content
+  section.section
+    .container
+      .content-grid
+        .content-grid__text
+          h2 Template Pug + Sass 2025
+          p Template này được thiết kế với những công nghệ và cấu trúc hiện đại nhất năm 2025, giúp developers có thể bắt đầu dự án một cách nhanh chóng và hiệu quả.
+
+          h3 Công nghệ sử dụng
+          ul
+            li
+              strong Pug: 
+              | Template engine mạnh mẽ với cú pháp ngắn gọn
+            li
+              strong Sass: 
+              | CSS preprocessor với nhiều tính năng hữu ích
+            li
+              strong Browser Sync: 
+              | Live reload và testing trên nhiều device
+            li
+              strong Imagemin: 
+              | Tối ưu hóa hình ảnh tự động
+
+          h3 Cấu trúc dự án
+          p Dự án được tổ chức theo cấu trúc modular, chia tách rõ ràng giữa layouts, components và pages để dễ dàng maintain và scale.
+
+        .content-grid__image
+          img(src="/assets/images/about-illustration.svg" alt="About illustration" loading="lazy")
+
+  //- Team Section (optional)
+  section.section.section--gray
+    .container
+      h2.section__title Đội ngũ phát triển
+      p.section__subtitle Những người đằng sau template này
+
+      .team-grid
+        .team-member
+          .team-member__avatar
+            img(src="/assets/images/team-member-1.jpg" alt="Team member" loading="lazy")
+          .team-member__info
+            h3.team-member__name FastCoding Admin
+            p.team-member__role Full Stack Developer
+            p.team-member__bio Chuyên gia về frontend development với hơn 5 năm kinh nghiệm.

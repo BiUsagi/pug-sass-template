@@ -1,0 +1,54 @@
+//- Footer Component
+footer.footer(role="contentinfo")
+  .container
+    .footer__content
+      //- Company Info
+      .footer__section
+        h3.footer__title Công ty ABC
+        p.footer__text Chúng tôi cung cấp các giải pháp công nghệ hiện đại và chất lượng cao.
+        .footer__social
+          a.social-link(href="#" aria-label="Facebook")
+            include ../components/icons/facebook
+          a.social-link(href="#" aria-label="Twitter") 
+            include ../components/icons/twitter
+          a.social-link(href="#" aria-label="LinkedIn")
+            include ../components/icons/linkedin
+
+      //- Quick Links
+      .footer__section
+        h3.footer__title Liên kết nhanh
+        ul.footer__links
+          li: a(href="/") Trang chủ
+          li: a(href="/about.html") Giới thiệu
+          li: a(href="/services.html") Dịch vụ
+          li: a(href="/contact.html") Liên hệ
+
+      //- Services
+      .footer__section
+        h3.footer__title Dịch vụ
+        ul.footer__links
+          li: a(href="#") Thiết kế Web
+          li: a(href="#") Phát triển App
+          li: a(href="#") Digital Marketing
+          li: a(href="#") Tư vấn IT
+
+      //- Contact Info
+      .footer__section
+        h3.footer__title Thông tin liên hệ
+        .footer__contact
+          .contact-item
+            include ../components/icons/phone
+            span +84 123 456 789
+          .contact-item
+            include ../components/icons/email
+            span info@company.com
+          .contact-item
+            include ../components/icons/location
+            span 123 ABC Street, TP.HCM
+
+    //- Copyright
+    .footer__bottom
+      p.footer__copyright © 2025 Công ty ABC. Tất cả quyền được bảo lưu.
+      p.footer__credits Made with 
+        span.heart ❤️
+        |  using Pug + Sass

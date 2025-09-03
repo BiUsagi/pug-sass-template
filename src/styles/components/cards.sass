@@ -1,0 +1,96 @@
+// Card Component
+// ==============
+
+.card
+  +card
+  overflow: hidden
+  
+  &:hover
+    +hover-lift
+
+// Card Header
+// -----------
+.card__header
+  padding: $spacing-large $spacing-large $spacing-medium
+  border-bottom: 1px solid $color-border-light
+
+// Card Image
+// ----------
+.card__image
+  position: relative
+  overflow: hidden
+  
+  img
+    width: 100%
+    height: 200px
+    object-fit: cover
+    transition: transform $transition-base
+  
+  &:hover img
+    transform: scale(1.05)
+
+// Card Content
+// ------------
+.card__content
+  padding: $spacing-large
+
+.card__title
+  color: $color-heading
+  margin-bottom: $spacing-small
+  font-size: $font-size-xl
+  font-weight: $font-weight-semi-bold
+
+.card__description
+  color: $color-text-muted
+  margin-bottom: $spacing-medium
+  +line-clamp(3)
+
+// Card Actions
+// ------------
+.card__actions
+  padding: $spacing-medium $spacing-large
+  border-top: 1px solid $color-border-light
+  +flex-between
+
+// Card Footer
+// -----------
+.card__footer
+  padding: $spacing-medium $spacing-large
+  background-color: $color-gray-100
+  border-top: 1px solid $color-border-light
+
+// Card Variants
+// -------------
+.card--horizontal
+  +media-md
+    display: flex
+    align-items: center
+    
+    .card__image
+      flex: 0 0 40%
+      margin-right: $spacing-large
+    
+    .card__content
+      flex: 1
+
+.card--featured
+  border: 2px solid $color-primary
+  
+  .card__title
+    color: $color-primary
+
+.card--ghost
+  background: transparent
+  box-shadow: none
+  border: 1px solid $color-border
+
+// Grid layouts for cards
+// ----------------------
+.cards-grid
+  +grid(auto-fit, 280px, $spacing-large)
+
+.features-grid
+  +grid(auto-fit, 300px, $spacing-large)
+  
+  +media-lg
+    grid-template-columns: repeat(3, 1fr)

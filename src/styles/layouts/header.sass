@@ -1,0 +1,136 @@
+// Header Layout
+// ==============
+
+.header
+  position: sticky
+  top: 0
+  z-index: z(sticky)
+  background-color: $color-white
+  box-shadow: $shadow-sm
+  transition: box-shadow $transition-base
+
+// Header Content
+// --------------
+.header__content
+  +flex-between
+  padding: $spacing-medium 0
+  
+  +media-max-md
+    flex-wrap: wrap
+
+// Logo
+// ----
+.header__logo
+  flex-shrink: 0
+  
+  a
+    display: block
+    
+  img
+    height: 40px
+    width: auto
+
+// Navigation
+// ----------
+.header__nav
+  +media-max-md
+    order: 3
+    width: 100%
+
+// Nav Toggle (Mobile)
+// -------------------
+.nav-toggle
+  display: none
+  flex-direction: column
+  gap: 4px
+  padding: $spacing-xs
+  background: none
+  border: none
+  cursor: pointer
+  
+  +media-max-md
+    display: flex
+  
+  &:focus-visible
+    outline: 2px solid $color-primary
+    outline-offset: 2px
+
+.nav-toggle__line
+  width: 24px
+  height: 3px
+  background-color: $color-text
+  border-radius: 2px
+  transition: all $transition-base
+  
+  .nav-toggle[aria-expanded="true"] &
+    &:nth-child(1)
+      transform: rotate(45deg) translateY(7px)
+    
+    &:nth-child(2)
+      opacity: 0
+    
+    &:nth-child(3)
+      transform: rotate(-45deg) translateY(-7px)
+
+// Nav Menu
+// --------
+.nav-menu
+  display: flex
+  gap: $spacing-large
+  align-items: center
+  
+  +media-max-md
+    display: none
+    width: 100%
+    flex-direction: column
+    gap: $spacing-medium
+    padding: $spacing-large 0
+    border-top: 1px solid $color-border
+    margin-top: $spacing-medium
+    
+    &.nav-menu--open
+      display: flex
+
+.nav-item
+  position: relative
+
+.nav-link
+  position: relative
+  padding: $spacing-xs $spacing-small
+  color: $color-text
+  font-weight: $font-weight-medium
+  text-decoration: none
+  border-radius: $border-radius-base
+  transition: color $transition-base
+  
+  &:hover,
+  &:focus
+    color: $color-primary
+  
+  &[aria-current="page"]
+    color: $color-primary
+    
+    &::after
+      content: ''
+      position: absolute
+      bottom: -6px
+      left: 50%
+      transform: translateX(-50%)
+      width: 6px
+      height: 6px
+      background-color: $color-primary
+      border-radius: 50%
+
+// CTA Button in Header
+// --------------------
+.header__cta
+  +media-max-md
+    margin-left: auto
+
+// Sticky Header Variant
+// ----------------------
+.header--scrolled
+  box-shadow: $shadow-md
+  
+  .header__content
+    padding: $spacing-small 0

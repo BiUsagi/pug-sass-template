@@ -1,0 +1,15 @@
+//- Card Component
+//- Usage: +card(title, description, image, link, buttonText)
+mixin card(title, description, image, link, buttonText)
+  .card
+    if image
+      .card__image
+        img(src=image alt=title loading="lazy")
+    .card__content
+      if title
+        h3.card__title= title
+      if description
+        p.card__description= description
+      if link && buttonText
+        .card__actions
+          a.btn.btn--secondary(href=link)= buttonText

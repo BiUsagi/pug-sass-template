@@ -1,0 +1,44 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(http-equiv="X-UA-Compatible" content="ie=edge")
+
+    //- SEO Meta Tags
+    meta(name="description" content=pageDescription || "Modern Pug + Sass Template 2025")
+    meta(name="keywords" content=pageKeywords || "pug, sass, template, frontend")
+    meta(name="author" content="FastCoding Admin")
+
+    //- Open Graph Meta Tags
+    meta(property="og:title" content=pageTitle || "Pug + Sass Template")
+    meta(property="og:description" content=pageDescription || "Modern frontend template")
+    meta(property="og:type" content="website")
+
+    //- Favicon
+    link(rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico")
+
+    //- Styles
+    link(rel="stylesheet" href="/css/main.css")
+
+    //- Page specific styles
+    block styles
+
+    title #{pageTitle || "Pug + Sass Template 2025"}
+
+  body(class=bodyClass)
+    //- Skip to main content (accessibility)
+    a.skip-link(href="#main-content") Skip to main content
+
+    //- Header
+    include ../components/header
+
+    //- Main Content
+    main#main-content.main-content
+      block content
+
+    //- Footer
+    include ../components/footer
+
+    //- Scripts
+    block scripts

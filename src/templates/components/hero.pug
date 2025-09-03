@@ -1,0 +1,12 @@
+//- Hero Section Component
+//- Usage: +hero(title, subtitle, buttonText, buttonLink, backgroundImage)
+mixin hero(title, subtitle, buttonText, buttonLink, backgroundImage)
+  section.hero(style=backgroundImage ? `background-image: url(${backgroundImage})` : '')
+    .container
+      .hero__content
+        h1.hero__title= title
+        if subtitle
+          p.hero__subtitle= subtitle
+        if buttonText && buttonLink
+          .hero__actions
+            a.btn.btn--primary.btn--large(href=buttonLink)= buttonText

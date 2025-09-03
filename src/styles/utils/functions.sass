@@ -1,0 +1,33 @@
+// Utility Functions
+// =================
+
+// Convert px to rem
+@function rem($px)
+  @return #{$px / 16}rem
+
+// Convert px to em
+@function em($px, $context: 16)
+  @return #{$px / $context}em
+
+// Strip unit from number
+@function strip-unit($value)
+  @return $value / ($value * 0 + 1)
+
+// Color functions
+@function tint($color, $percentage)
+  @return mix(white, $color, $percentage)
+
+@function shade($color, $percentage)
+  @return mix(black, $color, $percentage)
+
+// Get color from palette
+@function color($name, $variant: 'base')
+  $colors: ( primary: ( base: $color-primary, dark: $color-primary-dark, light: $color-primary-light ), secondary: ( base: $color-secondary, dark: $color-secondary-dark, light: $color-secondary-light ), accent: ( base: $color-accent, dark: $color-accent-dark, light: $color-accent-light ) )
+  
+  @return map-get(map-get($colors, $name), $variant)
+
+// Z-index function
+@function z($layer)
+  $z-layers: ( dropdown: $z-dropdown, sticky: $z-sticky, fixed: $z-fixed, modal-backdrop: $z-modal-backdrop, modal: $z-modal, popover: $z-popover, tooltip: $z-tooltip )
+  
+  @return map-get($z-layers, $layer)

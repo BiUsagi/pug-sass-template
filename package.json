@@ -1,0 +1,45 @@
+{
+  "name": "pug-sass-template-2025",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Modern Pug + Sass template with complete build system - 2025 Edition",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run build\" \"npm run watch\" \"npm run serve\"",
+    "build": "npm run clean && npm run build:pug && npm run build:sass && npm run build:assets",
+    "build:pug": "pug src/pug/pages --out dist --pretty",
+    "build:sass": "sass src/sass/main.sass:dist/css/main.css --style=expanded",
+    "build:assets": "cpx \"src/assets/**/*\" dist/assets",
+    "watch": "concurrently \"npm run watch:pug\" \"npm run watch:sass\" \"npm run watch:assets\"",
+    "watch:pug": "pug src/pug/pages --out dist --pretty --watch",
+    "watch:sass": "sass src/sass/main.sass:dist/css/main.css --watch",
+    "watch:assets": "cpx \"src/assets/**/*\" dist/assets --watch",
+    "serve": "browser-sync start --server dist --files \"dist/**/*\" --port 3000",
+    "clean": "rm -rf dist/*",
+    "test": "echo \"✅ Template ready!\" && exit 0"
+  },
+  "keywords": [
+    "pug",
+    "sass",
+    "template",
+    "frontend",
+    "build-system",
+    "2025"
+  ],
+  "author": "FastCoding Admin",
+  "license": "MIT",
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "concurrently": "^9.2.1",
+    "cpx": "^1.5.0",
+    "imagemin": "^9.0.1",
+    "imagemin-gifsicle": "^7.0.0",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-pngquant": "^10.0.0",
+    "imagemin-svgo": "^11.0.1",
+    "nodemon": "^3.1.10",
+    "pug": "^3.0.3",
+    "pug-cli": "^1.0.0-alpha6",
+    "sass": "^1.92.0"
+  }
+}

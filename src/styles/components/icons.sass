@@ -1,0 +1,74 @@
+// Icon Styles
+// ============
+
+.icon
+  display: inline-block
+  width: 2.4rem
+  height: 2.4rem
+  fill: currentColor
+  flex-shrink: 0
+
+// Icon Sizes
+// ----------
+.icon--xs
+  width: 1.2rem
+  height: 1.2rem
+
+.icon--sm
+  width: 1.6rem
+  height: 1.6rem
+
+.icon--lg
+  width: 3.2rem
+  height: 3.2rem
+
+.icon--xl
+  width: 4.8rem
+  height: 4.8rem
+
+// Social Icons
+// ------------
+.social-links
+  display: flex
+  gap: $spacing-small
+  justify-content: center
+
+.social-link
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 4.4rem
+  height: 4.4rem
+  border-radius: 50%
+  background-color: $color-gray-100
+  color: $color-text
+  transition: all $transition-base
+  
+  &:hover
+    background-color: $color-primary
+    color: $color-white
+    transform: translateY(-2px)
+  
+  .icon
+    width: 2rem
+    height: 2rem
+
+// Icon with text
+// --------------
+.icon-text
+  display: inline-flex
+  align-items: center
+  gap: $spacing-xs
+
+// Contact icons
+// -------------
+.contact-item
+  display: flex
+  align-items: flex-start
+  gap: $spacing-small
+  margin-bottom: $spacing-medium
+  
+  .icon
+    margin-top: 0.2rem
+    color: $color-primary
+    flex-shrink: 0
